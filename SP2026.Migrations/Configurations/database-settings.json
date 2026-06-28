@@ -1,0 +1,4 @@
+{
+  "ConnectionString": "Server=.;Database=TestSP;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=False",
+  "MigrationsAssembly": "SP2026.Migrations"
+}
