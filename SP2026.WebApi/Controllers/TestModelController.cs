@@ -34,7 +34,7 @@ namespace SP2026.WebApi.Controllers
         public async Task<IActionResult> Post([FromBody] TestModel model)
         {
             await _testService.Create(model);
-            return Ok("Succesfully created");
+            return CreatedAtAction(nameof(Get), model);
         }
 
         [HttpPut("{id}")]
@@ -44,14 +44,14 @@ namespace SP2026.WebApi.Controllers
                 return BadRequest();
 
             await _testService.Update(id, model);
-            return Ok("Updated succesfully");
+            return NoContent();
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
             await _testService.Delete(id);
-            return Ok("Deleted succesfully");
+            return NoContent();
         }
     }
 }
