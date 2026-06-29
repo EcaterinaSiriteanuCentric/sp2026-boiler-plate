@@ -8,37 +8,37 @@ namespace SP2026.Business.Services;
 
 public class TestService : ITestService
 {
-    private readonly IRepository<TestModel> _repository;
+    private readonly IRepository<TestEntity> _repository;
 
-    public TestService(IRepository<TestModel> repository)
+    public TestService(IRepository<TestEntity> repository)
     {
         _repository = repository;
     }
 
-    public async Task<IEnumerable<TestModelDto>> GetAll()
+    public async Task<IEnumerable<TestModel>> GetAll()
     {
         var models = await _repository.GetAllAsync();
 
-        return models.Adapt<IEnumerable<TestModelDto>>();
+        return models.Adapt<IEnumerable<TestModel>>();
     }
 
-    public async Task<TestModelDto> GetById(Guid id)
+    public async Task<TestModel> GetById(Guid id)
     {
         var model = await _repository.GetByIdAsync(id);
 
         if (model == null) throw new KeyNotFoundException("Entity not found");
 
-        return model.Adapt<TestModelDto>();
+        return model.Adapt<TestModel>();
     }
 
-    public async Task Create(TestModelDto model)
+    public async Task Create(TestModel model)
     {
-        var entity = model.Adapt<TestModel>();
+        var entity = model.Adapt<TestEntity>();
         _repository.Add(entity);
         await _repository.SaveChangesAsync();
     }
 
-    public async Task Update(Guid id, TestModelDto model)
+    public async Task Update(Guid id, TestModel model)
     {
         var entity = await _repository.GetByIdAsync(id);
         if (entity == null) throw new KeyNotFoundException("Entity not found");

@@ -4,13 +4,13 @@ namespace SP2026.Business.Services.Interfaces;
 
 public interface ITestService
 {
-    Task<IEnumerable<TestModelDto>> GetAll();
+    Task<IEnumerable<TestModel>> GetAll();
 
-    Task<TestModelDto> GetById(Guid id);
+    Task<TestModel> GetById(Guid id);
 
-    Task Create(TestModelDto model);
+    Task Create(TestModel model);
 
-    Task Update(Guid id, TestModelDto model);
+    Task Update(Guid id, TestModel model);
 
     Task Delete(Guid id);
 }

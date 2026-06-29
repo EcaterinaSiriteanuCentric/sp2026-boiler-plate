@@ -31,14 +31,14 @@ namespace SP2026.WebApi.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] TestModelDto model)
+        public async Task<IActionResult> Post([FromBody] TestModel model)
         {
             await _testService.Create(model);
             return Ok("Succesfully created");
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(Guid id, [FromBody] TestModelDto model)
+        public async Task<IActionResult> Put(Guid id, [FromBody] TestModel model)
         {
             if (id != model.Id)
                 return BadRequest();

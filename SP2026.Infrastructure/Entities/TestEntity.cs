@@ -1,6 +1,6 @@
 ﻿namespace SP2026.Infrastructure.Entities;
 
-public class TestModel : BaseEntity
+public class TestEntity : BaseEntity
 {
     public string Name { get; set; }
 
