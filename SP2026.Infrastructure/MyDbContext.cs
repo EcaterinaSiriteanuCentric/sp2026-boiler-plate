@@ -11,4 +11,9 @@ public class MyDbContext : DbContext
 
     public DbSet<TestModel> TestModels { get; set; }
 
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+    }
+
 }
